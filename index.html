@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelLab | Calculadora de Presupuesto Digital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="contenedor">
+        <h1>Calculadora de Presupuesto de Marketing Digital</h1>
+        <h2>PixelLab - Agencia de Marketing</h2>
+
+        <form id="formPresupuesto">
+            <div class="campo">
+                <label for="cliente">Nombre del cliente</label>
+                <input type="text" id="cliente" placeholder="Ej: Juan Pérez">
+            </div>
+
+            <div class="campo">
+                <label for="presupuesto">Presupuesto mensual total (CLP)</label>
+                <input type="number" id="presupuesto" placeholder="Ej: 2500000">
+            </div>
+
+            <div class="tabla-canales">
+                <div class="fila encabezado">
+                    <span>CANAL</span>
+                    <span>% ASIGNADO</span>
+                    <span>CPC (CLP)</span>
+                </div>
+
+                <div class="fila">
+                    <label for="porc1" class="nombre">Google Ads</label>
+                    <input type="number" class="porcentaje" id="porc1" placeholder="%">
+                    <input type="number" class="cpc" id="cpc1" placeholder="CPC">
+                </div>
+
+                <div class="fila">
+                    <label for="porc2" class="nombre">Facebook Ads</label>
+                    <input type="number" class="porcentaje" id="porc2" placeholder="%">
+                    <input type="number" class="cpc" id="cpc2" placeholder="CPC">
+                </div>
+
+                <div class="fila">
+                    <label for="porc3" class="nombre">Instagram Ads</label>
+                    <input type="number" class="porcentaje" id="porc3" placeholder="%">
+                    <input type="number" class="cpc" id="cpc3" placeholder="CPC">
+                </div>
+
+                <div class="fila">
+                    <label for="porc4" class="nombre">TikTok Ads</label>
+                    <input type="number" class="porcentaje" id="porc4" placeholder="%">
+                    <input type="number" class="cpc" id="cpc4" placeholder="CPC">
+                </div>
+
+                <div class="fila">
+                    <label for="porc5" class="nombre">Email Marketing</label>
+                    <input type="number" class="porcentaje" id="porc5" placeholder="%">
+                    <input type="number" class="cpc" id="cpc5" placeholder="CPC">
+                </div>
+            </div>
+
+            <div class="suma-info">
+                Suma actual de asignaciones: <strong id="sumaPorcentajes">0</strong>%
+            </div>
+
+            <button type="button" id="btnCalcular">Calcular distribución</button>
+
+            <div id="errores"></div>
+        </form>
+
+        <div id="resultados" style="display: none;">
+            <h3>Resultados de la Campaña</h3>
+            <div id="resumenCliente"></div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Canal</th>
+                        <th>Monto invertido</th>
+                        <th>Clics estimados</th>
+                        <th>Categoría</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaResultados"></tbody>
+            </table>
+            <div id="totalClics"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
